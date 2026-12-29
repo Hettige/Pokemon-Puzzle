@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Puzzle Game</title>
+  <link rel="icon" href="images/logo.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button class="brand" type="button" data-go="home"><img src="images/logo.webp" alt=""> Pokémon Puzzle</button>
+    <nav>
+      <button type="button" data-go="home">Puzzles</button>
+      <button type="button" data-go="about">About</button>
+      <button id="mute" type="button" aria-pressed="false">🔊 Sound</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="intro">
+        <h1>Catch the picture!</h1>
+        <ul class="totals">
+          <li><b id="t-solved">0</b>solved</li>
+          <li><b id="t-stars">0</b>stars</li>
+          <li><b id="t-pictures">0/10</b>pictures</li>
+        </ul>
+      </div>
+      <div class="picker">
+        <div class="panel">
+          <h2><i>1</i> Pick a puzzle</h2>
+          <div id="pictures" class="pictures"></div>
+        </div>
+        <aside class="panel setup">
+          <h2><i>2</i> Pick a level</h2>
+          <div id="levels" class="levels"></div>
+          <img id="sample" alt="Selected puzzle">
+          <p id="chosen"></p>
+          <p id="record" class="muted"></p>
+          <button id="go" class="primary big" type="button">Start puzzle</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="play" hidden>
+      <div class="table">
+        <div id="wrap">
+          <div id="board"></div>
+          <button id="begin" type="button"><b>▶ Shuffle and start</b><span>Look at the picture first</span></button>
+          <button id="resume" type="button" hidden><b>Paused</b><span>Click to resume</span></button>
+        </div>
+        <aside class="panel">
+          <h2 id="name"></h2>
+          <dl class="stats">
+            <div><dt>Time</dt><dd id="time">0:00</dd></div>
+            <div><dt>Moves</dt><dd id="moves">0</dd></div>
+            <div><dt>Stars</dt><dd id="stars">★★★</dd></div>
+          </dl>
+          <div class="meter"><i id="bar"></i></div>
+          <p class="muted"><span id="placed"></span> pieces in place</p>
+          <img id="guide" alt="Finished picture">
+          <div class="tools">
+            <button id="hint" type="button">💡 Hint</button>
+            <button id="peek" type="button">👁 Hold to peek</button>
+            <button id="numbers" type="button" aria-pressed="false">🔢 Numbers</button>
+            <button id="pause" type="button">⏸ Pause</button>
+            <button id="reset" type="button">↻ Restart</button>
+            <button type="button" data-go="home">✕ Exit</button>
+          </div>
+          <p class="muted">Drag a piece onto another, or tap one and then the other.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" hidden>
+      <div class="panel about">
+        <img src="images/NIBM.webp" alt="NIBM">
+        <h2>About this game</h2>
+        <p>I am <b>Mithun Hettige</b>. I built this game for the <b>JavaScript module</b> during my studies at <b>NIBM</b>, to practise what the module taught: drawing with pictures, handling the mouse and keeping the game state in code.</p>
+        <p>This version is a rebuild of that coursework.</p>
+        <button class="primary" type="button" data-go="home">Play a puzzle</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="win">
+    <img src="images/logo.webp" alt="">
+    <h2>You caught it!</h2>
+    <p id="won" class="won"></p>
+    <p id="result"></p>
+    <form method="dialog">
+      <button class="primary" value="next">Next puzzle</button>
+      <button value="again">Play again</button>
+      <button value="home">Puzzles</button>
+    </form>
+  </dialog>
+  <canvas id="confetti"></canvas>
+  <footer><b>Built by Mithun Hettige</b> for the JavaScript module at NIBM.<br>A student fan project, not affiliated with Nintendo or The Pokémon Company, who own Pokémon and its artwork.</footer>
+  <script src="game.js"></script>
+</body>
+</html>
